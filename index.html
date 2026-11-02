@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI使用指引快問快答</title>
+<meta name="description" content="輸入問題，馬上找到政大圖書館《生成式AI使用指引》網站中對應的段落與原文連結。">
+<meta name="theme-color" content="#20124d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#q">跳到搜尋框</a>
+<header class="hero">
+  <div class="wrap">
+    <p class="brand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>政大圖書館・生成式AI使用指引</p>
+    <h1>AI 的問題，<br class="br"><span class="uline">直接問指引</span></h1>
+    <p class="lead">輸入問題或關鍵字，馬上找到網站裡對應的段落，再一鍵跳到原文。</p>
+    <form id="ask" class="search" role="search" autocomplete="off">
+      <label for="q" class="sr-only">輸入問題或關鍵字</label>
+      <svg class="ic lens" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" name="q" type="search" enterkeyhint="search" maxlength="200" placeholder="例如：APA 怎麼引用 ChatGPT？">
+      <button type="button" id="clear" class="clear" aria-label="清除" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <button type="submit" class="go">搜尋</button>
+    </form>
+    <div class="hot"><span>熱門：</span><div id="hot" class="hotlist"></div></div>
+    <button type="button" class="topics-btn" data-open-topics aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>依主題瀏覽：11 個頁面</button>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside id="side" class="side" aria-labelledby="h-topic">
+    <div class="side-head">
+      <h2 id="h-topic">依主題瀏覽</h2>
+      <button type="button" id="closeTopics" class="side-close" aria-label="關閉目錄"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <p class="note">點頁面看重點主題，點主題直接閱讀。搜尋後，有相關段落的頁面會標上數字。</p>
+    <nav id="topics" class="topics" aria-label="網站頁面"></nav>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <main class="main">
+    <section id="results" class="results" aria-live="polite" hidden>
+      <p id="status" class="status"></p>
+      <div id="filters" class="filters" aria-label="依頁面篩選"></div>
+      <div id="list"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-scene">
+      <h2 id="h-scene">我想知道…</h2>
+      <div id="tabs" class="tabs" role="tablist" aria-label="情境"></div>
+      <ul id="qlist" class="qlist" role="tabpanel"></ul>
+    </section>
+  </main>
+</div>
+
+<button type="button" class="fab" data-open-topics aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>主題目錄</button>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>內容全部來自<a href="https://sites.google.com/view/ncculibgenai/" target="_blank" rel="noopener">政大圖書館生成式AI使用指引</a>（<span id="checkDate"></span> 擷取，共 <span id="count"></span> 個段落）。本工具只搬運網站原文、不會自行生成答案，也不會把你的問題傳送到任何伺服器。</p>
+    <p>價格、優惠與期刊規定經常變動，引用前請點「到網站看原文」並確認官方來源。小技巧：按 <kbd>/</kbd> 可直接開始輸入。</p>
+  </div>
+</footer>
+
+<script src="data/kb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
